@@ -1,11 +1,11 @@
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
-import Inicio from './pages/Inicio';
-import Login from './pages/Login';
+import Inicio from './pages/inicio/Inicio'; 
+import Login from './pages/login/Login';
 import LayoutAdm from './components/layout/LayoutAdm';
-import Categorias from './pages/Categorias';
-import Produtos from './pages/Produtos';
-import Importacao from './pages/Importacao';
+import Categorias from './pages/categorias/Categorias';
+import Produtos from './pages/produtos/Produtos';
+import Importacao from './pages/importacao/Importacao';
 
 export default function App() {
   return (

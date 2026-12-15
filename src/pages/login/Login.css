@@ -1,0 +1,40 @@
+.login-pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacamento-6);
+  background:
+    radial-gradient(
+      circle at top left,
+      var(--cor-primaria-clara),
+      transparent 42%
+    ),
+    var(--cor-fundo);
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-6);
+}
+
+.login-marca {
+  text-align: center;
+}
+
+.login-marca h1 {
+  font-size: var(--tamanho-texto-3xl);
+  color: var(--cor-primaria);
+}
+
+.login-marca p {
+  margin: var(--espacamento-2) 0 0;
+  font-size: var(--tamanho-texto-sm);
+}
+
+.login-formulario {
+  box-shadow: var(--sombra-lg);
+}

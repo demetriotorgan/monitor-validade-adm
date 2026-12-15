@@ -5,11 +5,11 @@ import {
   CheckCircle2,
   OctagonAlert,
 } from 'lucide-react';
-import CartaoIndicador from '../components/dashboard/CartaoIndicador';
-import { useAuth } from '../contexts/AuthContext';
-import { useLoja } from '../contexts/LojaContext';
-import CartaoAlerta from '../components/dashboard/CartaoAlerta';
-import CartaoAlertaEncerrado from '../components/dashboard/CartaoAlertaEncerrado';
+import CartaoIndicador from '../../components/dashboard/CartaoIndicador'; 
+import { useAuth } from '../../contexts/AuthContext'; 
+import { useLoja } from '../../contexts/LojaContext'; 
+import CartaoAlerta from '../../components/dashboard/CartaoAlerta'; 
+import CartaoAlertaEncerrado from '../../components/dashboard/CartaoAlertaEncerrado'; 
 
 export default function Inicio() {
   const { usuario } = useAuth();
