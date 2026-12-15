@@ -1,0 +1,33 @@
+.barra-progresso {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--raio-borda-full);
+  background-color: var(--cor-borda);
+}
+
+.barra-progresso-preenchimento {
+  height: 100%;
+  border-radius: var(--raio-borda-full);
+  transition: width var(--transicao-media);
+}
+
+.barra-progresso-preenchimento--sucesso {
+  background-color: var(--cor-sucesso);
+}
+
+.barra-progresso-preenchimento--alerta {
+  background-color: var(--cor-alerta);
+}
+
+.barra-progresso-preenchimento--vence-hoje {
+  background-color: var(--cor-vence-hoje);
+}
+
+.barra-progresso-preenchimento--vencido {
+  background-color: var(--cor-vencido);
+}
+
+.barra-progresso-preenchimento--primaria {
+  background-color: var(--cor-primaria);
+}
