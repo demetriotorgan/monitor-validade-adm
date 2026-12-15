@@ -437,10 +437,6 @@ svg {
   min-width: 0;
 }
 
-.topbar {
-  flex-shrink: 0;
-}
-
 .layout-adm-conteudo {
   flex: 1;
   overflow-y: auto;
