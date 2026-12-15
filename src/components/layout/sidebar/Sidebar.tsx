@@ -1,3 +1,4 @@
+import './Sidebar.css';
 import {
   BellRing,
   CalendarClock,
@@ -14,7 +15,7 @@ import {
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
-import './Sidebar.css';
+import logo from '../../../assets/logo.png';
 
 function classeItem({ isActive }: { isActive: boolean }) {
   return isActive ? 'sidebar-item sidebar-item--ativo' : 'sidebar-item';
@@ -25,7 +26,7 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-marca">Monitor de Validade</div>
+      <div className="sidebar-marca"><img src={logo} alt="" />VIGIA</div>
 
       <nav className="sidebar-nav">
         <p className="sidebar-secao">Visão geral</p>

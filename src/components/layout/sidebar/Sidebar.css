@@ -10,9 +10,17 @@
 }
 
 .sidebar-marca {
-  margin-bottom: var(--espacamento-8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--espacamento-3);
   font-size: var(--tamanho-texto-lg);
   font-weight: 700;
+}
+
+.sidebar-marca img{
+  width: 45px;
+  object-fit: contain;
 }
 
 .sidebar-nav {

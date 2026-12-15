@@ -8,6 +8,20 @@
   border-radius: var(--raio-borda-lg);
 }
 
+.cartao-alerta-etapa {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-1);
+  font-size: var(--tamanho-texto-xs);
+  color: var(--cor-texto-secundario);
+}
+
+.cartao-alerta-etapa--alcancada {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+
 .cartao-alerta-cabecalho {
   display: flex;
   align-items: flex-start;

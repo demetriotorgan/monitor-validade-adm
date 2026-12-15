@@ -54,13 +54,13 @@
 }
 
 .cartao-indicador--vence-hoje .cartao-indicador-icone {
-  background-color: var(--cor-alerta-clara);
-  color: var(--cor-vence-hoje);
+  background-color: var(--cor-vence-hoje);
+  color: var(--cor-texto);
 }
 
 .cartao-indicador--vencido .cartao-indicador-icone {
-  background-color: var(--cor-erro-clara);
-  color: var(--cor-vencido);
+  background-color: var(--cor-vencido);
+  color: var(--cor-alerta-clara);
 }
 
 .cartao-indicador-percentual {
