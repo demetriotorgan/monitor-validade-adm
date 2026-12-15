@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import Sidebar from './Sidebar';
+import Sidebar from './sidebar/Sidebar';
 import Topbar from './topbar/Topbar' 
 
 export default function LayoutAdm() {
