@@ -58,6 +58,25 @@ export default function Inicio() {
           descricao="Fora da validade"
         />
       </div>
+      
+      <div className="dashboard-listas">
+        <section className="dashboard-lista">
+          <h3>Alertas prioritários</h3>
+          <p className="dashboard-lista-vazia">
+            Nenhum alerta ativo. Os alertas individuais aparecem aqui quando os
+            registros de validade estiverem monitorados.
+          </p>
+        </section>
+
+        <section className="dashboard-lista">
+          <h3>Alertas encerrados</h3>
+          <p className="dashboard-lista-vazia">
+            Nenhum encerramento registrado ainda.
+          </p>
+        </section>
+      </div>
     </section>
+
+
   );
 }

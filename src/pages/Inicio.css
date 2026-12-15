@@ -14,6 +14,36 @@
   gap: var(--espacamento-4);
 }
 
+/* ---------Listas-------- */
+.dashboard-listas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--espacamento-4);
+  align-items: start;
+}
+
+.dashboard-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-5);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.dashboard-lista-vazia {
+  margin: 0;
+  font-size: var(--tamanho-texto-sm);
+}
+
+@media (max-width: 1100px) {
+  .dashboard-listas {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1100px) {
   .dashboard-cartoes {
     grid-template-columns: repeat(2, minmax(0, 1fr));

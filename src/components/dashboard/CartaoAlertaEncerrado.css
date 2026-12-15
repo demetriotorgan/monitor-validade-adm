@@ -1,0 +1,26 @@
+.cartao-alerta-encerrado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-4);
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-lg);
+}
+
+.cartao-alerta-encerrado-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--raio-borda-full);
+  background-color: var(--cor-sucesso-clara);
+  color: var(--cor-sucesso);
+}
+
+.cartao-alerta-encerrado p {
+  margin: var(--espacamento-1) 0 0;
+  font-size: var(--tamanho-texto-sm);
+}

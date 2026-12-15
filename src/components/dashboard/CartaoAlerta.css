@@ -1,0 +1,45 @@
+.cartao-alerta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-4);
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-lg);
+}
+
+.cartao-alerta-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+}
+
+.cartao-alerta-cabecalho p {
+  margin: var(--espacamento-1) 0 0;
+  font-size: var(--tamanho-texto-sm);
+}
+
+.cartao-alerta-valor {
+  font-size: var(--tamanho-texto-sm);
+  font-weight: 700;
+  color: var(--cor-vencido);
+  white-space: nowrap;
+}
+
+.cartao-alerta-etapas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacamento-2);
+  list-style: none;
+}
+
+.cartao-alerta-etapa {
+  font-size: var(--tamanho-texto-xs);
+  color: var(--cor-texto-secundario);
+}
+
+.cartao-alerta-etapa--alcancada {
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
