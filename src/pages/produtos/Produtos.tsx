@@ -5,8 +5,7 @@ import {
   ChevronRight,
   Package,
   Pencil,
-  RotateCcw,
-  Search,
+  RotateCcw,  
   X,
 } from 'lucide-react';
 import {
@@ -267,7 +266,7 @@ export default function Produtos() {
             ))}
           </select>
         </label>
-                
+
         <div className="produtos-busca-campo">
           <input
             className="formulario-input produtos-busca-input"
