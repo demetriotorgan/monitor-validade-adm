@@ -1,6 +1,20 @@
-import { ChevronLeft, ChevronRight, Package, Search, X } from 'lucide-react';
-import { useProdutos } from './hooks/useProdutos';
 import './Produtos.css';
+import {
+  Ban,
+  ChevronLeft,
+  ChevronRight,
+  Package,
+  Pencil,
+  RotateCcw,
+  Search,
+  X,
+} from 'lucide-react';
+import {
+  useProdutos,
+  type FiltroStatusProduto,
+} from './hooks/useProdutos';
+import { useEffect, useRef } from 'react';
+
 
 export default function Produtos() {
   const {
@@ -34,7 +48,26 @@ export default function Produtos() {
     setAntecedencia,
     salvando,
     aoSalvar,
+    produtoEditando,
+    editando,
+    iniciarEdicao,
+    cancelarEdicao,
+    aoSalvarEdicao,
+    inativarProduto,
+    filtroStatus,
+    trocarFiltroStatus,
+    reativarProduto,
   } = useProdutos();
+
+  const formularioRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (produtoEditando) {
+      formularioRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [produtoEditando]);
 
   if (carregandoLojas) {
     return <p>Carregando produtos...</p>;
@@ -44,6 +77,8 @@ export default function Produtos() {
     return <p>Nenhuma loja permitida para este usuário.</p>;
   }
 
+
+
   return (
     <section className="produtos">
       <div className="produtos-cabecalho">
@@ -51,8 +86,12 @@ export default function Produtos() {
         <p>Produtos de {lojaAtual.nome}, com categoria e regras de alerta.</p>
       </div>
 
-      <form className="formulario-form produtos-formulario" onSubmit={aoSalvar}>
-        <h3>Novo produto</h3>
+      <form
+        ref={formularioRef}
+        className="formulario-form produtos-formulario"
+        onSubmit={produtoEditando ? aoSalvarEdicao : aoSalvar}
+      >
+        <h3>{produtoEditando ? 'Editar produto' : 'Novo produto'}</h3>
 
         <div className="formulario-group">
           <label className="formulario-label" htmlFor="produto-nome">
@@ -165,9 +204,31 @@ export default function Produtos() {
 
         {sucesso && <p className="mensagem mensagem--sucesso">{sucesso}</p>}
 
-        <button type="submit" className="btn-submit" disabled={salvando}>
-          {salvando ? 'Salvando...' : 'Criar produto'}
-        </button>
+        <div className="produtos-formulario-acoes">
+          <button
+            type="submit"
+            className="btn-submit"
+            disabled={salvando || editando}
+          >
+            {produtoEditando
+              ? editando
+                ? 'Salvando...'
+                : 'Salvar alterações'
+              : salvando
+                ? 'Salvando...'
+                : 'Criar produto'}
+          </button>
+
+          {produtoEditando && (
+            <button
+              type="button"
+              className="produtos-paginacao-botao"
+              onClick={cancelarEdicao}
+            >
+              Cancelar edição
+            </button>
+          )}
+        </div>
       </form>
 
       <div className="produtos-busca">
@@ -188,6 +249,20 @@ export default function Produtos() {
             <X size={16} />
           </button>
         )}
+        <label className="produtos-filtro-status">
+          Status
+          <select
+            className="formulario-input"
+            value={filtroStatus}
+            onChange={(e) =>
+              trocarFiltroStatus(e.target.value as FiltroStatusProduto)
+            }
+          >
+            <option value="todos">Todos</option>
+            <option value="ativos">Ativos</option>
+            <option value="inativos">Inativos</option>
+          </select>
+        </label>
       </div>
 
       {erro && <p className="mensagem mensagem--erro">{erro}</p>}
@@ -199,7 +274,14 @@ export default function Produtos() {
       ) : (
         <div className="produtos-lista">
           {produtos.map((produto) => (
-            <article key={produto._id} className="produto-cartao">
+            <article
+              key={produto._id}
+              className={
+                produto.ativo
+                  ? 'produto-cartao'
+                  : 'produto-cartao produto-cartao--inativo'
+              }
+            >
               <span className="produto-icone">
                 <Package size={20} />
               </span>
@@ -227,7 +309,39 @@ export default function Produtos() {
               >
                 {produto.ativo ? 'Ativo' : 'Inativo'}
               </span>
+              <div className="produto-acoes">
+                <button
+                  type="button"
+                  className="produtos-paginacao-botao"
+                  onClick={() => iniciarEdicao(produto)}
+                  disabled={!produto.ativo}
+                >
+                  <Pencil size={16} />
+                  Editar
+                </button>
+
+                {produto.ativo ? (
+                  <button
+                    type="button"
+                    className="produtos-paginacao-botao"
+                    onClick={() => void inativarProduto(produto)}
+                  >
+                    <Ban size={16} />
+                    Inativar
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="produtos-paginacao-botao"
+                    onClick={() => void reativarProduto(produto)}
+                  >
+                    <RotateCcw size={16} />
+                    Reativar
+                  </button>
+                )}
+              </div>
             </article>
+
           ))}
         </div>
       )}

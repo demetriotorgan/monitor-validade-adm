@@ -45,3 +45,16 @@ export interface CriarProdutoInput {
   antecedenciaPadraoDias?: number;
   codigosFornecedor?: CodigoFornecedor[];
 }
+
+export interface AtualizarProdutoInput {
+  storeId: string;
+  categoriaId?: string;
+  nome?: string;
+  unidadeControle?: string;
+  codigoBarras?: string | null;
+  codigoBalancaPlu?: string | null;
+  vidaUtilTipicaDias?: number | null;
+  antecedenciaPadraoDias?: number | null;
+  codigosFornecedor?: CodigoFornecedor[];
+  ativo?: boolean;
+}
