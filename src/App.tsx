@@ -5,7 +5,7 @@ import Login from './pages/login/Login';
 import LayoutAdm from './components/layout/LayoutAdm';
 import Categorias from './pages/categorias/Categorias';
 import Produtos from './pages/produtos/Produtos';
-import Importacao from './pages/importacao/Importacao';
+import { Importacao } from './pages/importacao/Importacao'; 
 
 export default function App() {
   return (
