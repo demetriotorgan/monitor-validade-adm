@@ -9,26 +9,41 @@
 }
 
 .produtos-busca {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 180px 220px 1fr 180px;
+  align-items: end;
   gap: var(--espacamento-3);
-  max-width: 960px;
+  max-width: 1100px;
   color: var(--cor-texto-secundario);
 }
 
-.produtos-busca-input {
-   flex: 1 1 280px;
-  min-width: 280px;
+.produtos-busca-campo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  min-width: 0;
 }
 
 .produtos-filtro-status {
-  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espacamento-1);
+  max-width: none;
+  font-size: var(--tamanho-texto-sm);
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.produtos-busca-input {
+  width: 100%;
+  min-width: 0;
 }
 
 .produtos-filtro-status select {
-  width: auto;
-  min-width: 150px;
+  width: 100%;
+  min-width: 0;
+  padding: var(--espacamento-2) var(--espacamento-3);
 }
 
 .produtos-busca-limpar {

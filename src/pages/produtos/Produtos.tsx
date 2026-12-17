@@ -61,6 +61,8 @@ export default function Produtos() {
     reativarProduto,
     tipoBusca,
     trocarTipoBusca,
+    categoriaFiltroId,
+    trocarCategoriaFiltro,
   } = useProdutos();
 
   const formularioRef = useRef<HTMLFormElement>(null);
@@ -250,29 +252,46 @@ export default function Produtos() {
             <option value="codigoBalancaPlu">PLU</option>
           </select>
         </label>
-        <Search size={18} />
-        <input
-          className="formulario-input produtos-busca-input"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-          placeholder={
-            tipoBusca === 'nome'
-              ? 'Buscar por início do nome'
-              : tipoBusca === 'codigoBarras'
-                ? 'Código de barras exato'
-                : 'PLU exato'
-          }
-        />
-        {busca && (
-          <button
-            type="button"
-            className="produtos-busca-limpar"
-            onClick={limparBusca}
-            aria-label="Limpar busca"
+        <label className="produtos-filtro-status">
+          Categoria
+          <select
+            className="formulario-input"
+            value={categoriaFiltroId}
+            onChange={(e) => trocarCategoriaFiltro(e.target.value)}
           >
-            <X size={16} />
-          </button>
-        )}
+            <option value="">Todas</option>
+            {categorias.map((categoria) => (
+              <option key={categoria._id} value={categoria._id}>
+                {categoria.nome}
+              </option>
+            ))}
+          </select>
+        </label>
+                
+        <div className="produtos-busca-campo">
+          <input
+            className="formulario-input produtos-busca-input"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder={
+              tipoBusca === 'nome'
+                ? 'Buscar por início do nome'
+                : tipoBusca === 'codigoBarras'
+                  ? 'Código de barras exato'
+                  : 'PLU exato'
+            }
+          />
+          {busca && (
+            <button
+              type="button"
+              className="produtos-busca-limpar"
+              onClick={limparBusca}
+              aria-label="Limpar busca"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
         <label className="produtos-filtro-status">
           Status
           <select

@@ -53,6 +53,7 @@ export function useProdutos() {
         useState<FiltroStatusProduto>('todos');
 
     const [tipoBusca, setTipoBusca] = useState<TipoBuscaProduto>('nome');
+    const [categoriaFiltroId, setCategoriaFiltroId] = useState('');
 
     useEffect(() => {
         const temporizador = setTimeout(() => {
@@ -91,6 +92,20 @@ export function useProdutos() {
     }, [lojaAtual]);
 
     useEffect(() => {
+        setPagina(1);
+        setBusca('');
+        setBuscaAplicada('');
+        setTipoBusca('nome');
+        setFiltroStatus('todos');
+        setCategoriaFiltroId('');
+    }, [lojaAtual]);
+
+    function trocarCategoriaFiltro(novaCategoriaId: string) {
+        setCategoriaFiltroId(novaCategoriaId);
+        setPagina(1);
+    }
+
+    useEffect(() => {
         async function carregar() {
             if (!lojaAtual) {
                 setProdutos([]);
@@ -119,6 +134,7 @@ export function useProdutos() {
                                 tipoBusca === 'codigoBalancaPlu'
                                     ? buscaAplicada || undefined
                                     : undefined,
+                            categoriaId: categoriaFiltroId || undefined,
                             ativo:
                                 filtroStatus === 'todos'
                                     ? 'todos'
@@ -138,7 +154,7 @@ export function useProdutos() {
             }
         }
         void carregar();
-    }, [lojaAtual, pagina, limite, buscaAplicada, filtroStatus, tipoBusca]);
+    }, [lojaAtual, pagina, limite, buscaAplicada, tipoBusca, filtroStatus, categoriaFiltroId]);
 
     function trocarTipoBusca(novoTipo: TipoBuscaProduto) {
         setTipoBusca(novoTipo);
@@ -366,6 +382,8 @@ export function useProdutos() {
         trocarFiltroStatus,
         reativarProduto,
         tipoBusca,
-        trocarTipoBusca
+        trocarTipoBusca,
+        categoriaFiltroId,
+        trocarCategoriaFiltro,
     };
 }
