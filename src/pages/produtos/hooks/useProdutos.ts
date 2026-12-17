@@ -11,6 +11,7 @@ import type {
 } from '../../../types/produto';
 
 export type FiltroStatusProduto = 'todos' | 'ativos' | 'inativos';
+export type TipoBuscaProduto = 'nome' | 'codigoBarras' | 'codigoBalancaPlu';
 
 const PAGINACAO_INICIAL: Paginacao = {
     pagina: 1,
@@ -50,6 +51,8 @@ export function useProdutos() {
 
     const [filtroStatus, setFiltroStatus] =
         useState<FiltroStatusProduto>('todos');
+
+    const [tipoBusca, setTipoBusca] = useState<TipoBuscaProduto>('nome');
 
     useEffect(() => {
         const temporizador = setTimeout(() => {
@@ -106,7 +109,16 @@ export function useProdutos() {
                             storeId: lojaAtual._id,
                             pagina,
                             limite,
-                            busca: buscaAplicada || undefined,
+                            busca:
+                                tipoBusca === 'nome' ? buscaAplicada || undefined : undefined,
+                            codigoBarras:
+                                tipoBusca === 'codigoBarras'
+                                    ? buscaAplicada || undefined
+                                    : undefined,
+                            codigoBalancaPlu:
+                                tipoBusca === 'codigoBalancaPlu'
+                                    ? buscaAplicada || undefined
+                                    : undefined,
                             ativo:
                                 filtroStatus === 'todos'
                                     ? 'todos'
@@ -125,9 +137,13 @@ export function useProdutos() {
                 setCarregando(false);
             }
         }
-
         void carregar();
-    }, [lojaAtual, pagina, limite, buscaAplicada, filtroStatus]);
+    }, [lojaAtual, pagina, limite, buscaAplicada, filtroStatus, tipoBusca]);
+
+    function trocarTipoBusca(novoTipo: TipoBuscaProduto) {
+        setTipoBusca(novoTipo);
+        setPagina(1);
+    }
 
     function trocarFiltroStatus(novoFiltro: FiltroStatusProduto) {
         setFiltroStatus(novoFiltro);
@@ -349,5 +365,7 @@ export function useProdutos() {
         filtroStatus,
         trocarFiltroStatus,
         reativarProduto,
+        tipoBusca,
+        trocarTipoBusca
     };
 }

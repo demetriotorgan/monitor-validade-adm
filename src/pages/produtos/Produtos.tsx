@@ -12,7 +12,9 @@ import {
 import {
   useProdutos,
   type FiltroStatusProduto,
+  type TipoBuscaProduto,
 } from './hooks/useProdutos';
+
 import { useEffect, useRef } from 'react';
 
 
@@ -57,6 +59,8 @@ export default function Produtos() {
     filtroStatus,
     trocarFiltroStatus,
     reativarProduto,
+    tipoBusca,
+    trocarTipoBusca,
   } = useProdutos();
 
   const formularioRef = useRef<HTMLFormElement>(null);
@@ -232,12 +236,32 @@ export default function Produtos() {
       </form>
 
       <div className="produtos-busca">
+        <label className="produtos-filtro-status">
+          Buscar por
+          <select
+            className="formulario-input"
+            value={tipoBusca}
+            onChange={(e) =>
+              trocarTipoBusca(e.target.value as TipoBuscaProduto)
+            }
+          >
+            <option value="nome">Nome</option>
+            <option value="codigoBarras">Código de barras</option>
+            <option value="codigoBalancaPlu">PLU</option>
+          </select>
+        </label>
         <Search size={18} />
         <input
           className="formulario-input produtos-busca-input"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar por início do nome"
+          placeholder={
+            tipoBusca === 'nome'
+              ? 'Buscar por início do nome'
+              : tipoBusca === 'codigoBarras'
+                ? 'Código de barras exato'
+                : 'PLU exato'
+          }
         />
         {busca && (
           <button
