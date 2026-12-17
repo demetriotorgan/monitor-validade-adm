@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useLoja } from '../../../contexts/LojaContext';
 import { api } from '../../../services/api';
+import type { Categoria } from '../../../types/categoria';
 import type {
+  CriarProdutoInput,
   ListarProdutosResposta,
   Paginacao,
   Produto,
@@ -23,11 +25,22 @@ export function useProdutos() {
   const [paginacao, setPaginacao] = useState<Paginacao>(PAGINACAO_INICIAL);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
+  const [sucesso, setSucesso] = useState('');
 
   const [busca, setBusca] = useState('');
   const [buscaAplicada, setBuscaAplicada] = useState('');
   const [pagina, setPagina] = useState(1);
   const [limite, setLimite] = useState(20);
+
+  const [categorias, setCategorias] = useState<Categoria[]>([]);
+  const [nome, setNome] = useState('');
+  const [categoriaId, setCategoriaId] = useState('');
+  const [unidadeControle, setUnidadeControle] = useState('unidade');
+  const [codigoBarras, setCodigoBarras] = useState('');
+  const [codigoBalancaPlu, setCodigoBalancaPlu] = useState('');
+  const [vidaUtilTipica, setVidaUtilTipica] = useState('');
+  const [antecedencia, setAntecedencia] = useState('');
+  const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
     const temporizador = setTimeout(() => {
@@ -40,6 +53,29 @@ export function useProdutos() {
 
   useEffect(() => {
     setPagina(1);
+  }, [lojaAtual]);
+
+  useEffect(() => {
+    async function carregarCategorias() {
+      if (!lojaAtual) {
+        setCategorias([]);
+        setCategoriaId('');
+        return;
+      }
+
+      try {
+        const resposta = await api.get('/listarCategorys', {
+          params: { storeId: lojaAtual._id },
+        });
+        const dados: Categoria[] = resposta.data.dados;
+        setCategorias(dados);
+        setCategoriaId((atual) => atual || dados[0]?._id || '');
+      } catch {
+        setErro('Não foi possível carregar as categorias.');
+      }
+    }
+
+    void carregarCategorias();
   }, [lojaAtual]);
 
   useEffect(() => {
@@ -78,6 +114,51 @@ export function useProdutos() {
     void carregar();
   }, [lojaAtual, pagina, limite, buscaAplicada]);
 
+  async function aoSalvar(evento: FormEvent) {
+    evento.preventDefault();
+    if (!lojaAtual) return;
+
+    if (!codigoBarras.trim() && !codigoBalancaPlu.trim()) {
+      setErro('Informe código de barras ou código de balança PLU.');
+      return;
+    }
+
+    setSalvando(true);
+    setErro('');
+    setSucesso('');
+
+    const dados: CriarProdutoInput = {
+      storeId: lojaAtual._id,
+      categoriaId,
+      nome: nome.trim(),
+      unidadeControle: unidadeControle.trim(),
+      codigoBarras: codigoBarras.trim() || undefined,
+      codigoBalancaPlu: codigoBalancaPlu.trim() || undefined,
+      vidaUtilTipicaDias: vidaUtilTipica ? Number(vidaUtilTipica) : undefined,
+      antecedenciaPadraoDias: antecedencia ? Number(antecedencia) : undefined,
+    };
+
+    try {
+      await api.post('/salvarProduct', dados);
+
+      setNome('');
+      setCodigoBarras('');
+      setCodigoBalancaPlu('');
+      setVidaUtilTipica('');
+      setAntecedencia('');
+      setSucesso(`Produto "${dados.nome}" criado.`);
+      setPagina(1);
+      setBusca('');
+      setBuscaAplicada('');
+    } catch {
+      setErro(
+        'Não foi possível criar o produto. Confira categoria, identidade e duplicidade na loja.',
+      );
+    } finally {
+      setSalvando(false);
+    }
+  }
+
   function paginaAnterior() {
     setPagina((atual) => Math.max(1, atual - 1));
   }
@@ -102,11 +183,29 @@ export function useProdutos() {
     paginacao,
     carregando,
     erro,
+    sucesso,
     busca,
     setBusca,
     limparBusca,
     paginaAnterior,
     proximaPagina,
     trocarLimite,
+    categorias,
+    nome,
+    setNome,
+    categoriaId,
+    setCategoriaId,
+    unidadeControle,
+    setUnidadeControle,
+    codigoBarras,
+    setCodigoBarras,
+    codigoBalancaPlu,
+    setCodigoBalancaPlu,
+    vidaUtilTipica,
+    setVidaUtilTipica,
+    antecedencia,
+    setAntecedencia,
+    salvando,
+    aoSalvar,
   };
 }

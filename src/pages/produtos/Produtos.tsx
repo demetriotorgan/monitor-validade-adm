@@ -10,12 +10,30 @@ export default function Produtos() {
     paginacao,
     carregando,
     erro,
+    sucesso,
     busca,
     setBusca,
     limparBusca,
     paginaAnterior,
     proximaPagina,
     trocarLimite,
+    categorias,
+    nome,
+    setNome,
+    categoriaId,
+    setCategoriaId,
+    unidadeControle,
+    setUnidadeControle,
+    codigoBarras,
+    setCodigoBarras,
+    codigoBalancaPlu,
+    setCodigoBalancaPlu,
+    vidaUtilTipica,
+    setVidaUtilTipica,
+    antecedencia,
+    setAntecedencia,
+    salvando,
+    aoSalvar,
   } = useProdutos();
 
   if (carregandoLojas) {
@@ -32,6 +50,125 @@ export default function Produtos() {
         <h2>Produtos</h2>
         <p>Produtos de {lojaAtual.nome}, com categoria e regras de alerta.</p>
       </div>
+
+      <form className="formulario-form produtos-formulario" onSubmit={aoSalvar}>
+        <h3>Novo produto</h3>
+
+        <div className="formulario-group">
+          <label className="formulario-label" htmlFor="produto-nome">
+            Nome
+          </label>
+          <input
+            id="produto-nome"
+            className="formulario-input"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Ex.: Queijo Mussarela Fatiado 500g"
+            required
+          />
+        </div>
+
+        <div className="produtos-formulario-linha">
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-categoria">
+              Categoria
+            </label>
+            <select
+              id="produto-categoria"
+              className="formulario-input"
+              value={categoriaId}
+              onChange={(e) => setCategoriaId(e.target.value)}
+              required
+            >
+              {categorias.map((categoria) => (
+                <option key={categoria._id} value={categoria._id}>
+                  {categoria.nome}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-unidade">
+              Unidade de controle
+            </label>
+            <input
+              id="produto-unidade"
+              className="formulario-input"
+              value={unidadeControle}
+              onChange={(e) => setUnidadeControle(e.target.value)}
+              placeholder="Ex.: unidade, kg, pacote"
+              required
+            />
+          </div>
+        </div>
+
+        <div className="produtos-formulario-linha">
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-codigo-barras">
+              Código de barras
+            </label>
+            <input
+              id="produto-codigo-barras"
+              className="formulario-input"
+              value={codigoBarras}
+              onChange={(e) => setCodigoBarras(e.target.value)}
+              placeholder="Industrializado"
+            />
+          </div>
+
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-plu">
+              Código de balança PLU
+            </label>
+            <input
+              id="produto-plu"
+              className="formulario-input"
+              value={codigoBalancaPlu}
+              onChange={(e) => setCodigoBalancaPlu(e.target.value)}
+              placeholder="Fatiado ou pesável"
+            />
+          </div>
+        </div>
+
+        <div className="produtos-formulario-linha">
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-vida-util">
+              Vida útil típica (dias)
+            </label>
+            <input
+              id="produto-vida-util"
+              className="formulario-input"
+              type="number"
+              min={1}
+              value={vidaUtilTipica}
+              onChange={(e) => setVidaUtilTipica(e.target.value)}
+              placeholder="Ex.: 60"
+            />
+          </div>
+
+          <div className="formulario-group">
+            <label className="formulario-label" htmlFor="produto-antecedencia">
+              Antecedência padrão (dias)
+            </label>
+            <input
+              id="produto-antecedencia"
+              className="formulario-input"
+              type="number"
+              min={1}
+              value={antecedencia}
+              onChange={(e) => setAntecedencia(e.target.value)}
+              placeholder="Ex.: 7"
+            />
+          </div>
+        </div>
+
+        {sucesso && <p className="mensagem mensagem--sucesso">{sucesso}</p>}
+
+        <button type="submit" className="btn-submit" disabled={salvando}>
+          {salvando ? 'Salvando...' : 'Criar produto'}
+        </button>
+      </form>
 
       <div className="produtos-busca">
         <Search size={18} />

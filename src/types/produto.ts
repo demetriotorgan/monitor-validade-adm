@@ -33,3 +33,15 @@ export interface ListarProdutosResposta {
   dados: Produto[];
   paginacao: Paginacao;
 }
+
+export interface CriarProdutoInput {
+  storeId: string;
+  categoriaId: string;
+  nome: string;
+  unidadeControle: string;
+  codigoBarras?: string;
+  codigoBalancaPlu?: string;
+  vidaUtilTipicaDias?: number;
+  antecedenciaPadraoDias?: number;
+  codigosFornecedor?: CodigoFornecedor[];
+}

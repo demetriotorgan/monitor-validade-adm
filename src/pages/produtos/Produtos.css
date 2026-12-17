@@ -159,3 +159,13 @@
   background-color: var(--cor-primaria-clara);
   color: var(--cor-primaria-escura);
 }
+
+.produtos-formulario {
+  max-width: 760px;
+}
+
+.produtos-formulario-linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacamento-4);
+}
