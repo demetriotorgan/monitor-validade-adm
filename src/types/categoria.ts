@@ -10,4 +10,12 @@ export interface Categoria {
   atualizadoPor?: string;
   criadoEm: string;
   atualizadoEm: string;
-}
+};
+
+export interface CriarCategoriaInput {
+  storeId: string;
+  nome: string;
+  slug: string;
+  antecedenciaPadraoDias?: number;
+  descricao?: string;
+};

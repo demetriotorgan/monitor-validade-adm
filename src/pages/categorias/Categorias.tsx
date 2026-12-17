@@ -1,91 +1,27 @@
-import { useEffect, useState, type FormEvent } from 'react';
 import { FolderTree } from 'lucide-react';
-import { useLoja } from '../../contexts/LojaContext';
-import { criarCategoria, listarCategorias } from '../../services/categorias';
-import type { Categoria } from '../../types/categoria';
+import { useCategorias } from './hooks/useCategorias';
 import './Categorias.css';
 
 export default function Categorias() {
-  const { lojaAtual, carregandoLojas } = useLoja();
-  const [categorias, setCategorias] = useState<Categoria[]>([]);
-  const [carregando, setCarregando] = useState(false);
-  const [erro, setErro] = useState('');
-
-  const [nome, setNome] = useState('');
-  const [slug, setSlug] = useState('');
-  const [antecedencia, setAntecedencia] = useState('');
-  const [descricao, setDescricao] = useState('');
-  const [salvando, setSalvando] = useState(false);
-  const [sucesso, setSucesso] = useState('');
-
-  function gerarSlug(valor: string) {
-    return valor
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-  }
-
-  async function aoSalvar(evento: FormEvent) {
-    evento.preventDefault();
-    if (!lojaAtual) return;
-
-    setSalvando(true);
-    setErro('');
-    setSucesso('');
-
-    try {
-      const nova = await criarCategoria({
-        storeId: lojaAtual._id,
-        nome: nome.trim(),
-        slug: slug.trim() || gerarSlug(nome),
-        antecedenciaPadraoDias: antecedencia
-          ? Number(antecedencia)
-          : undefined,
-        descricao: descricao.trim() || undefined,
-      });
-
-      setCategorias((atuais) =>
-        [...atuais, nova].sort((a, b) => a.nome.localeCompare(b.nome)),
-      );
-      setNome('');
-      setSlug('');
-      setAntecedencia('');
-      setDescricao('');
-      setSucesso(`Categoria "${nova.nome}" criada.`);
-    } catch {
-      setErro(
-        'Não foi possível criar a categoria. Confira se o slug já existe nesta loja.',
-      );
-    } finally {
-      setSalvando(false);
-    }
-  }
-
-  useEffect(() => {
-    async function carregar() {
-      if (!lojaAtual) {
-        setCategorias([]);
-        return;
-      }
-
-      setCarregando(true);
-      setErro('');
-
-      try {
-        const dados = await listarCategorias(lojaAtual._id);
-        setCategorias(dados);
-      } catch {
-        setErro('Não foi possível carregar as categorias.');
-      } finally {
-        setCarregando(false);
-      }
-    }
-
-    void carregar();
-  }, [lojaAtual]);
+  const {
+    lojaAtual,
+    carregandoLojas,
+    categorias,
+    carregando,
+    erro,
+    sucesso,
+    nome,
+    setNome,
+    slug,
+    setSlug,
+    slugSugerido,
+    antecedencia,
+    setAntecedencia,
+    descricao,
+    setDescricao,
+    salvando,
+    aoSalvar,
+  } = useCategorias();
 
   if (carregandoLojas || carregando) {
     return <p>Carregando categorias...</p>;
@@ -128,7 +64,7 @@ export default function Categorias() {
             className="formulario-input"
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
-            placeholder={nome ? gerarSlug(nome) : 'Gerado do nome, se vazio'}
+            placeholder={slugSugerido || 'Gerado do nome, se vazio'}
           />
         </div>
 
