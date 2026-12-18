@@ -293,8 +293,12 @@ export function useProdutos() {
             setPagina(1);
             setBusca('');
             setBuscaAplicada('');
-        } catch {
+        } catch (e) {
+            const mensagem =
+                (e as { response?: { data?: { erro?: string } } })?.response
+                    ?.data?.erro;
             setErro(
+                mensagem ||
                 'Não foi possível atualizar o produto. Confira categoria, identidade e duplicidade na loja.',
             );
         } finally {
