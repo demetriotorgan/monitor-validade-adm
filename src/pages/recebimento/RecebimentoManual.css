@@ -1,0 +1,87 @@
+.recebimento-manual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.recebimento-manual-cabecalho h3 {
+  margin: 0 0 var(--espacamento-1);
+}
+
+.recebimento-manual-cabecalho p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.recebimento-manual-formulario {
+  max-width: 860px;
+}
+
+.recebimento-manual-linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacamento-4);
+}
+
+.recebimento-manual-sucesso {
+  padding: var(--espacamento-4);
+  background: var(--cor-sucesso-clara);
+  border: 1px solid var(--cor-sucesso);
+  border-radius: var(--raio-borda-md);
+}
+
+.recebimento-manual-sucesso p {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-sm);
+}
+
+.recebimento-manual-sucesso-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  margin-bottom: var(--espacamento-1);
+  font-weight: 700;
+  color: var(--cor-sucesso);
+}
+
+.recebimento-manual-busca {
+  display: flex;
+  gap: var(--espacamento-2);
+}
+
+.recebimento-manual-buscar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  padding: var(--espacamento-3) var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-md);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recebimento-manual-buscar:hover:not(:disabled) {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria-escura);
+}
+
+.recebimento-manual-produto {
+  padding: var(--espacamento-4);
+  background: var(--cor-primaria-clara);
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio-borda-md);
+}
+
+.recebimento-manual-produto p {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-sm);
+}
+
+.recebimento-manual-produto-nome {
+  font-weight: 700;
+  font-size: var(--tamanho-texto-base);
+}

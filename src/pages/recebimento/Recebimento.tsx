@@ -1,6 +1,7 @@
 import { AlertTriangle, FileSpreadsheet, Upload } from 'lucide-react';
 import { useRecebimento } from './hooks/useRecebimento';
 import './Recebimento.css';
+import { RecebimentoManual } from './RecebimentoManual';
 
 export function Recebimento() {
   const {
@@ -27,6 +28,7 @@ export function Recebimento() {
     [];
 
   return (
+    <>
     <section className="recebimento">
       <header className="recebimento-cabecalho">
         <div>
@@ -115,7 +117,9 @@ export function Recebimento() {
             Nenhuma linha rejeitada. Lotes recebidos.
           </p>
         )}
-      </div>
+      </div>      
     </section>
+    <RecebimentoManual />
+    </>
   );
 }

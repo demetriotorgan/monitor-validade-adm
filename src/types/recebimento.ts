@@ -34,3 +34,17 @@ export interface LinhaRecebimento {
 export interface RecebimentoRelatorio extends RecebimentoStatus {
   linhas: LinhaRecebimento[];
 }
+
+export type OrigemLote = 'fornecedor' | 'producao_loja';
+
+export interface LoteRegistrado {
+  _id: string;
+  lote: string;
+  validade: string;
+  quantidadeRecebida: number;
+  unidadeControleSnapshot: string;
+  origemLote: OrigemLote;
+  custoUnitarioSnapshot: number;
+  valorLote: number;
+  antecedenciaDiasSnapshot: number;
+}
