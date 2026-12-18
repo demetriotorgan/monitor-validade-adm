@@ -6,6 +6,7 @@ import LayoutAdm from './components/layout/LayoutAdm';
 import Categorias from './pages/categorias/Categorias';
 import Produtos from './pages/produtos/Produtos';
 import { Importacao } from './pages/importacao/Importacao'; 
+import { Recebimento } from './pages/recebimento/Recebimento';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/categorias" element={<Categorias />} />
         <Route path="/produtos" element={<Produtos />} />
         <Route path="/importacao" element={<Importacao />} />
+        <Route path="/recebimento" element={<Recebimento />} />
       </Route>
     </Routes>
   );
