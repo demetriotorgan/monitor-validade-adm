@@ -36,9 +36,9 @@ export default function Sidebar() {
         <span className="sidebar-item sidebar-item--desabilitado">
           <BellRing size={18} /> Alertas
         </span>
-        <span className="sidebar-item sidebar-item--desabilitado">
+        <NavLink to="/validades" end className={classeItem}>
           <CalendarClock size={18} /> Validades
-        </span>
+        </NavLink>
 
         <p className="sidebar-secao">Cadastro-base</p>
         

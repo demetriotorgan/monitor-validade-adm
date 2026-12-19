@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react';
+import { api } from '../../../services/api';
+import { useLoja } from '../../../contexts/LojaContext';
+import type { Lote } from '../../../types/lote';
+
+export function useLotes() {
+    const { lojaAtual } = useLoja();
+    const [lotes, setLotes] = useState<Lote[]>([]);
+    const [buscaCodigo, setBuscaCodigo] = useState('');
+    const [carregando, setCarregando] = useState(false);
+    const [erro, setErro] = useState('');
+
+    useEffect(() => {
+        if (!lojaAtual) return;
+        const timer = setTimeout(async () => {
+            setCarregando(true);
+            setErro('');
+            try {
+                const { data } = await api.get('/listarBatches', {
+                    params: {
+                        storeId: lojaAtual._id,
+                        codigoUnico: buscaCodigo.trim() || undefined,
+                    },
+                });
+                setLotes(data.dados);
+            } catch(error) {
+                const mensagem = (error as { response?: { data?: { erro?: string } } })
+                    .response?.data?.erro;
+                setErro(mensagem ?? 'Não foi possível listar os lotes desta loja.');
+            } finally {
+                setCarregando(false);
+            }
+        }, 400);
+        return () => clearTimeout(timer);
+    }, [lojaAtual, buscaCodigo]);
+
+    return { lotes, buscaCodigo, setBuscaCodigo, carregando, erro };
+}
