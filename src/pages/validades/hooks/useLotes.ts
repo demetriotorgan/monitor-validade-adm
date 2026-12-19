@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
 import { useLoja } from '../../../contexts/LojaContext';
 import type { Lote } from '../../../types/lote';
+import { imprimirEtiquetaBluetooth } from '../../../utils/imprimirEtiquetaBluetooth';
 
 export function useLotes() {
     const { lojaAtual } = useLoja();
@@ -51,14 +52,23 @@ export function useLotes() {
                 .response?.data?.erro;
             setErro(mensagem ?? 'Não foi possível gerar a etiqueta.');
         }
+    };
+
+    async function imprimirBluetooth(lote: Lote) {
+        try {
+            await imprimirEtiquetaBluetooth(lote);
+        } catch (error) {
+            setErro(error instanceof Error ? error.message : 'Falha ao imprimir via Bluetooth.');
+        }
     }
 
-    return { 
-        lotes, 
-        buscaCodigo, 
-        setBuscaCodigo, 
-        carregando, 
+    return {
+        lotes,
+        buscaCodigo,
+        setBuscaCodigo,
+        carregando,
         erro,
-        imprimirEtiqueta
+        imprimirEtiqueta,
+        imprimirBluetooth
     };
 }

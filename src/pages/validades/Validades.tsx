@@ -1,11 +1,11 @@
-import { Barcode, Bell, CalendarDays, Package, Printer, Search } from 'lucide-react';
+import { Barcode, Bell, Bluetooth, CalendarDays, Package, Printer, Search } from 'lucide-react';
 import { useLotes } from './hooks/useLotes';
 import { formatarDataCivil } from '../../utils/data';
 
 import './Validades.css';
 
 export function Validades() {
-    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta } = useLotes();
+    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta,imprimirBluetooth } = useLotes();
 
     return (
         <section className="validades">
@@ -52,6 +52,9 @@ export function Validades() {
                         </p>
                         <button type="button" className="btn-submit" onClick={() => imprimirEtiqueta(lote)}>
                             <Printer size={16} /> Imprimir etiqueta
+                        </button>
+                        <button type="button" className="btn-submit" onClick={() => imprimirBluetooth(lote)}>
+                            <Bluetooth size={16} /> Imprimir Bluetooth
                         </button>
                     </article>
                 ))}
