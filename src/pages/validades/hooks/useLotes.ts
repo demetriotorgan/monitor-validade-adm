@@ -37,5 +37,28 @@ export function useLotes() {
         return () => clearTimeout(timer);
     }, [lojaAtual, buscaCodigo]);
 
-    return { lotes, buscaCodigo, setBuscaCodigo, carregando, erro };
+    async function imprimirEtiqueta(lote: Lote) {
+        if (!lojaAtual) return;
+        try {
+            const { data } = await api.get(`/batches/${lote._id}/etiqueta.pdf`, {
+                params: { storeId: lojaAtual._id },
+                responseType: 'blob',
+            });
+            const url = URL.createObjectURL(data);
+            window.open(url, '_blank');
+        } catch (error) {
+            const mensagem = (error as { response?: { data?: { erro?: string } } })
+                .response?.data?.erro;
+            setErro(mensagem ?? 'Não foi possível gerar a etiqueta.');
+        }
+    }
+
+    return { 
+        lotes, 
+        buscaCodigo, 
+        setBuscaCodigo, 
+        carregando, 
+        erro,
+        imprimirEtiqueta
+    };
 }

@@ -5,7 +5,7 @@ import { formatarDataCivil } from '../../utils/data';
 import './Validades.css';
 
 export function Validades() {
-    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro } = useLotes();
+    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta } = useLotes();
 
     return (
         <section className="validades">
@@ -33,7 +33,7 @@ export function Validades() {
             <div className="validades-grade">
                 {lotes.map((lote) => (
                     <article key={lote._id} className="validades-cartao">
-                         <h2>{lote.produtoNome}</h2>
+                        <h2>{lote.produtoNome}</h2>
                         <p className="validades-destaque">
                             <Package size={18} /> Lote {lote.lote}
                         </p>
@@ -50,7 +50,7 @@ export function Validades() {
                         <p className="validades-codigo">
                             <Barcode size={20} /> {lote.codigoUnico}
                         </p>
-                        <button type="button" className="btn-submit" disabled>
+                        <button type="button" className="btn-submit" onClick={() => imprimirEtiqueta(lote)}>
                             <Printer size={16} /> Imprimir etiqueta
                         </button>
                     </article>
