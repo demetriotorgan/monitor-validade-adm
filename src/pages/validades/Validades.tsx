@@ -18,7 +18,7 @@ export function Validades() {
                 <Search size={18} />
                 <input
                     className="formulario-input"
-                    placeholder="Buscar pelo código único, ex.: MV1-PREGFZT3"
+                    placeholder="Buscar por lote, produto ou código único"
                     value={buscaCodigo}
                     onChange={(e) => setBuscaCodigo(e.target.value)}
                 />

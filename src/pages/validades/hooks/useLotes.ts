@@ -16,14 +16,17 @@ export function useLotes() {
             setCarregando(true);
             setErro('');
             try {
+                const texto = buscaCodigo.trim();
+                const codigoCompleto = /^MV1-[A-Z2-9]{8}$/i.test(texto);
                 const { data } = await api.get('/listarBatches', {
                     params: {
                         storeId: lojaAtual._id,
-                        codigoUnico: buscaCodigo.trim() || undefined,
+                        codigoUnico: codigoCompleto ? texto.toUpperCase() : undefined,
+                        busca: !codigoCompleto && texto ? texto : undefined,
                     },
                 });
                 setLotes(data.dados);
-            } catch(error) {
+            } catch (error) {
                 const mensagem = (error as { response?: { data?: { erro?: string } } })
                     .response?.data?.erro;
                 setErro(mensagem ?? 'Não foi possível listar os lotes desta loja.');
