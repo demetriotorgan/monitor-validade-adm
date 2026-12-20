@@ -60,7 +60,26 @@ export function useLotes() {
         } catch (error) {
             setErro(error instanceof Error ? error.message : 'Falha ao imprimir via Bluetooth.');
         }
-    }
+    };
+
+    async function excluirLote(lote: Lote) {
+  if (!lojaAtual) return;
+  const confirmado = window.confirm(
+    `Deseja realmente excluir este registro de validade?`,
+  );
+  if (!confirmado) return;
+  try {
+    await api.delete(`/batches/${lote._id}`, {
+      params: { storeId: lojaAtual._id },
+    });
+    setLotes((atuais) => atuais.filter((item) => item._id !== lote._id));
+  } catch (error) {
+    const mensagem = (error as { response?: { data?: { erro?: string } } })
+      .response?.data?.erro;
+    setErro(mensagem ?? 'Não foi possível excluir o lote.');
+  }
+};
+
 
     return {
         lotes,
@@ -69,6 +88,7 @@ export function useLotes() {
         carregando,
         erro,
         imprimirEtiqueta,
-        imprimirBluetooth
+        imprimirBluetooth,
+        excluirLote
     };
 }

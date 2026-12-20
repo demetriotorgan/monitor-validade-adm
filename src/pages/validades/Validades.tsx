@@ -1,11 +1,11 @@
-import { Barcode, Bell, Bluetooth, CalendarDays, Package, Printer, Search } from 'lucide-react';
+import { Barcode, Bell, Bluetooth, CalendarDays, Package, Printer, Search, Trash2 } from 'lucide-react';
 import { useLotes } from './hooks/useLotes';
 import { formatarDataCivil } from '../../utils/data';
 
 import './Validades.css';
 
 export function Validades() {
-    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta,imprimirBluetooth } = useLotes();
+    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta, imprimirBluetooth, excluirLote } = useLotes();
 
     return (
         <section className="validades">
@@ -39,6 +39,14 @@ export function Validades() {
                         </p>
                         <p className="validades-destaque">
                             <CalendarDays size={18} /> Validade {formatarDataCivil(lote.validade)}
+                            <button
+                                type="button"
+                                className="validades-excluir"
+                                title="Excluir lote para correção"
+                                onClick={() => excluirLote(lote)}
+                            >
+                                <Trash2 size={16} />
+                            </button>
                         </p>
                         <p>
                             {lote.quantidadeRecebida} {lote.unidadeControleSnapshot} · valor do lote{' '}
