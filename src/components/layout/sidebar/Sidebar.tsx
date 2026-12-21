@@ -39,30 +39,34 @@ export default function Sidebar() {
         <NavLink to="/validades" end className={classeItem}>
           <CalendarClock size={18} /> Validades
         </NavLink>
+        
+        <NavLink to="/gondolas" className={classeItem}>
+          <Store size={18} /> Gôndolas
+        </NavLink>
 
         <p className="sidebar-secao">Cadastro-base</p>
-        
+
         <NavLink to="/categorias" className={classeItem}>
           <FolderTree size={18} /> Categorias
         </NavLink>
-        
+
         <NavLink to="/produtos" className={classeItem}>
           <Package size={18} /> Produtos
         </NavLink>
-        
+
         <NavLink to="/importacao" className={classeItem}>
           <Upload size={18} /> Importação
         </NavLink>
-        
+
         <p className="sidebar-secao">Operação</p>
         <NavLink to="/recebimento" className={classeItem}>
           <Truck size={18} /> Recebimento
         </NavLink>
-        
+
         <span className="sidebar-item sidebar-item--desabilitado">
           <History size={18} /> Histórico de alertas
         </span>
-        
+
         <span className="sidebar-item sidebar-item--desabilitado">
           <BarChart3 size={18} /> Métricas
         </span>
