@@ -1,11 +1,11 @@
-import { Barcode, Bell, Bluetooth, CalendarDays, Package, Printer, Search, Trash2 } from 'lucide-react';
+import { Barcode, Bell, Bluetooth, CalendarDays, Package, Printer, Search, Store, Trash2, Warehouse } from 'lucide-react';
 import { useLotes } from './hooks/useLotes';
 import { formatarDataCivil } from '../../utils/data';
 
 import './Validades.css';
 
 export function Validades() {
-    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta, imprimirBluetooth, excluirLote } = useLotes();
+    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta, imprimirBluetooth, excluirLote,derivadosPorLote } = useLotes();
 
     return (
         <section className="validades">
@@ -55,6 +55,19 @@ export function Validades() {
                         <p className="validades-alerta">
                             <Bell size={16} /> Alerta {lote.antecedenciaDiasSnapshot} dias antes
                         </p>
+                        {derivadosPorLote[lote._id] && (
+                            <>
+                                <p>
+                                    <Warehouse size={16} /> Estoque certo {derivadosPorLote[lote._id].estoqueCerto} {lote.unidadeControleSnapshot}
+                                    {derivadosPorLote[lote._id].zeroEmEstoque ? ' · zero em estoque' : ''}
+                                </p>
+                                {derivadosPorLote[lote._id].esperancas.map((esperanca) => (
+                                    <p key={esperanca.gondolaId}>
+                                        <Store size={16} /> Esperança {esperanca.quantidade} em {esperanca.gondolaNomeSnapshot}
+                                    </p>
+                                ))}
+                            </>
+                        )}
                         <p className="validades-codigo">
                             <Barcode size={20} /> {lote.codigoUnico}
                         </p>

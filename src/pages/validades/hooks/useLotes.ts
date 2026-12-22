@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
 import { useLoja } from '../../../contexts/LojaContext';
-import type { Lote } from '../../../types/lote';
+import type { DerivadosLote, Lote } from '../../../types/lote';
 import { imprimirEtiquetaBluetooth } from '../../../utils/imprimirEtiquetaBluetooth';
 
 export function useLotes() {
@@ -10,6 +10,8 @@ export function useLotes() {
     const [buscaCodigo, setBuscaCodigo] = useState('');
     const [carregando, setCarregando] = useState(false);
     const [erro, setErro] = useState('');
+
+    const [derivadosPorLote, setDerivadosPorLote] = useState<Record<string, DerivadosLote>>({});
 
     useEffect(() => {
         if (!lojaAtual) return;
@@ -27,6 +29,22 @@ export function useLotes() {
                     },
                 });
                 setLotes(data.dados);
+                setCarregando(false)
+                
+                const lotesListados: Lote[] = data.dados;
+                const derivados = await Promise.all(
+                    lotesListados.map(async (lote) => {
+                        try {
+                            const resposta = await api.get('/consultarDerivados', {
+                                params: { storeId: lojaAtual._id, codigoUnico: lote.codigoUnico },
+                            });
+                            return [lote._id, resposta.data.dados as DerivadosLote] as const;
+                        } catch {
+                            return null;
+                        }
+                    })
+                );
+                setDerivadosPorLote(Object.fromEntries(derivados.filter(Boolean) as [string, DerivadosLote][]));
             } catch (error) {
                 const mensagem = (error as { response?: { data?: { erro?: string } } })
                     .response?.data?.erro;
@@ -63,22 +81,22 @@ export function useLotes() {
     };
 
     async function excluirLote(lote: Lote) {
-  if (!lojaAtual) return;
-  const confirmado = window.confirm(
-    `Deseja realmente excluir este registro de validade?`,
-  );
-  if (!confirmado) return;
-  try {
-    await api.delete(`/batches/${lote._id}`, {
-      params: { storeId: lojaAtual._id },
-    });
-    setLotes((atuais) => atuais.filter((item) => item._id !== lote._id));
-  } catch (error) {
-    const mensagem = (error as { response?: { data?: { erro?: string } } })
-      .response?.data?.erro;
-    setErro(mensagem ?? 'Não foi possível excluir o lote.');
-  }
-};
+        if (!lojaAtual) return;
+        const confirmado = window.confirm(
+            `Deseja realmente excluir este registro de validade?`,
+        );
+        if (!confirmado) return;
+        try {
+            await api.delete(`/batches/${lote._id}`, {
+                params: { storeId: lojaAtual._id },
+            });
+            setLotes((atuais) => atuais.filter((item) => item._id !== lote._id));
+        } catch (error) {
+            const mensagem = (error as { response?: { data?: { erro?: string } } })
+                .response?.data?.erro;
+            setErro(mensagem ?? 'Não foi possível excluir o lote.');
+        }
+    };
 
 
     return {
@@ -89,6 +107,7 @@ export function useLotes() {
         erro,
         imprimirEtiqueta,
         imprimirBluetooth,
-        excluirLote
+        excluirLote,
+        derivadosPorLote
     };
 }

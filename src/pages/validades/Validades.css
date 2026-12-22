@@ -81,3 +81,27 @@
     cursor: pointer;
     padding: var(--espacamento-1);
 }
+
+.validades-cartao p {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+}
+
+.validades-cartao p svg {
+  flex-shrink: 0;
+}
+
+.validades-grade {
+  align-items: stretch;
+}
+
+.validades-cartao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.validades-cartao .btn-submit:first-of-type {
+  margin-top: auto;
+}

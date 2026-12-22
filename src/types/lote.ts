@@ -12,3 +12,15 @@ export interface Lote {
   produtoCodigoBarras?: string;
   produtoCodigoBalancaPlu?: string;
 }
+
+export interface EsperancaGondola {
+  gondolaId: string;
+  gondolaNomeSnapshot: string;
+  quantidade: number;
+}
+
+export interface DerivadosLote {
+  estoqueCerto: number;
+  esperancas: EsperancaGondola[];
+  zeroEmEstoque: boolean;
+}
