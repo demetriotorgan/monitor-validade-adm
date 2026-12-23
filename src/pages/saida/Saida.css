@@ -1,0 +1,40 @@
+.saida {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.saida-busca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  max-width: 42rem;
+}
+
+.saida-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+  max-width: 32rem;
+  padding: var(--espacamento-4);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+}
+
+.saida-cartao p {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  margin: 0;
+}
+
+.saida-busca .formulario-input {
+  flex: 1;
+}
+
+.saida-busca .btn-submit {
+  width: auto;
+  flex-shrink: 0;
+  padding-inline: var(--espacamento-4);
+}

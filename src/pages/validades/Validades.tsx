@@ -5,7 +5,7 @@ import { formatarDataCivil } from '../../utils/data';
 import './Validades.css';
 
 export function Validades() {
-    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta, imprimirBluetooth, excluirLote,derivadosPorLote } = useLotes();
+    const { lotes, buscaCodigo, setBuscaCodigo, carregando, erro, imprimirEtiqueta, imprimirBluetooth, excluirLote, derivadosPorLote } = useLotes();
 
     return (
         <section className="validades">
@@ -58,14 +58,12 @@ export function Validades() {
                         {derivadosPorLote[lote._id] && (
                             <>
                                 <p>
-                                    <Warehouse size={16} /> Estoque certo {derivadosPorLote[lote._id].estoqueCerto} {lote.unidadeControleSnapshot}
+                                    <Warehouse size={16} /> Quantidade atual {derivadosPorLote[lote._id].quantidadeAtual} {lote.unidadeControleSnapshot}
                                     {derivadosPorLote[lote._id].zeroEmEstoque ? ' · zero em estoque' : ''}
                                 </p>
-                                {derivadosPorLote[lote._id].esperancas.map((esperanca) => (
-                                    <p key={esperanca.gondolaId}>
-                                        <Store size={16} /> Esperança {esperanca.quantidade} em {esperanca.gondolaNomeSnapshot}
-                                    </p>
-                                ))}
+                                <p>
+                                    <Store size={16} /> Esperança {derivadosPorLote[lote._id].esperancaAcumulada} · Perda {derivadosPorLote[lote._id].perdaAcumulada} · Incerteza {derivadosPorLote[lote._id].incerteza}
+                                </p>
                             </>
                         )}
                         <p className="validades-codigo">

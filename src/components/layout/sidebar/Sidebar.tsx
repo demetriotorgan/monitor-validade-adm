@@ -12,6 +12,7 @@ import {
   Users,
   BarChart3,
   LogOut,
+  ArrowRightLeft,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -38,11 +39,7 @@ export default function Sidebar() {
         </span>
         <NavLink to="/validades" end className={classeItem}>
           <CalendarClock size={18} /> Validades
-        </NavLink>
-        
-        <NavLink to="/gondolas" className={classeItem}>
-          <Store size={18} /> Gôndolas
-        </NavLink>
+        </NavLink>        
 
         <p className="sidebar-secao">Cadastro-base</p>
 
@@ -61,6 +58,10 @@ export default function Sidebar() {
         <p className="sidebar-secao">Operação</p>
         <NavLink to="/recebimento" className={classeItem}>
           <Truck size={18} /> Recebimento
+        </NavLink>
+
+        <NavLink to="/saida" className={classeItem}>
+          <ArrowRightLeft size={18} /> Saída para gôndola
         </NavLink>
 
         <span className="sidebar-item sidebar-item--desabilitado">

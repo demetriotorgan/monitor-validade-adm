@@ -13,14 +13,11 @@ export interface Lote {
   produtoCodigoBalancaPlu?: string;
 }
 
-export interface EsperancaGondola {
-  gondolaId: string;
-  gondolaNomeSnapshot: string;
-  quantidade: number;
-}
-
 export interface DerivadosLote {
-  estoqueCerto: number;
-  esperancas: EsperancaGondola[];
+  quantidadeAtual: number;
+  esperancaAcumulada: number;
+  perdaAcumulada: number;
+  incerteza: number;
+  incertezaRelativa: number;
   zeroEmEstoque: boolean;
 }
