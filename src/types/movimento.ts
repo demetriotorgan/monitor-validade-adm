@@ -21,3 +21,13 @@ export interface RegistrarSaidaInput {
   quantidade: number;
   idempotenciaChave: string;
 }
+
+export interface MovimentoItem {
+  _id: string;
+  tipo: string;
+  sinal: string;
+  quantidade: number;
+  motivo?: string;
+  movimentoOriginalId?: string;
+  criadoEm: string;
+}

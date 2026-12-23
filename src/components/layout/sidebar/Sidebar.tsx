@@ -14,6 +14,7 @@ import {
   LogOut,
   ArrowRightLeft,
   Trash2,
+  RotateCcw,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -68,6 +69,11 @@ export default function Sidebar() {
         <NavLink to="/perda" className={classeItem}>
           <Trash2 size={18} />
           Registrar perda
+        </NavLink>
+
+        <NavLink to="/correcao" className={classeItem}>
+          <RotateCcw size={18} />
+          Estorno e ajuste
         </NavLink>
 
         <span className="sidebar-item sidebar-item--desabilitado">
