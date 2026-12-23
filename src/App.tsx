@@ -9,6 +9,7 @@ import { Importacao } from './pages/importacao/Importacao';
 import { Recebimento } from './pages/recebimento/Recebimento';
 import { Validades } from './pages/validades/Validades';
 import { Saida } from './pages/saida/Saida';
+import { Perda } from './pages/perda/Perda';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/recebimento" element={<Recebimento />} />
         <Route path="/validades" element={<Validades />} />        
         <Route path="/saida" element={<Saida />} />
+        <Route path="/perda" element={<Perda />} />
       </Route>
     </Routes>
   );
