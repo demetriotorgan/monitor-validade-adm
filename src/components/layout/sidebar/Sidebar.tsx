@@ -61,7 +61,7 @@ export default function Sidebar() {
         </NavLink>
 
         <NavLink to="/saida" className={classeItem}>
-          <ArrowRightLeft size={18} /> Saída para gôndola
+          <ArrowRightLeft size={18} /> Saída para área de vendas
         </NavLink>
 
         <span className="sidebar-item sidebar-item--desabilitado">
