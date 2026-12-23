@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
 import { useLoja } from '../../../contexts/LojaContext';
 import type { LoteConsultado } from '../../../types/movimento';
@@ -12,12 +12,20 @@ export function useSaida() {
   const [erro, setErro] = useState('');
   const [sucesso, setSucesso] = useState('');
 
+  useEffect(() => {
+  const limpo = codigo.trim().toUpperCase();
+  if (!/^MV1-[A-Z2-9]{8}$/.test(limpo)) return;
+  const temporizador = setTimeout(() => buscarLote(), 400);
+  return () => clearTimeout(temporizador);
+}, [codigo]);
+
   async function buscarLote() {
     if (!lojaAtual || !codigo.trim()) return;
     setCarregando(true);
     setErro('');
     setSucesso('');
     setLote(null);
+    
     try {
       const { data } = await api.get('/consultarDerivados', {
         params: { storeId: lojaAtual._id, codigoUnico: codigo.trim().toUpperCase() },

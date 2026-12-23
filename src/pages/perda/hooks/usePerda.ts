@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../../../services/api';
 import { useLoja } from '../../../contexts/LojaContext';
 import type { LoteOpcaoPerda } from '../../../types/perda';
@@ -15,6 +15,13 @@ export function usePerda() {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
   const [sucesso, setSucesso] = useState('');
+
+  useEffect(() => {
+    const limpo = codigo.trim();
+    if (!/^\d{4,14}$/.test(limpo)) return;
+    const temporizador = setTimeout(() => buscarLotes(), 400);
+    return () => clearTimeout(temporizador);
+  }, [codigo]);
 
   async function buscarLotes() {
     if (!lojaAtual || !codigo.trim()) return;
