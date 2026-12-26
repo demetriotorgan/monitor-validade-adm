@@ -8,6 +8,7 @@ export function Saida() {
     codigo, setCodigo, lote,
     quantidade, setQuantidade, carregando, erro, sucesso,
     buscarLote, registrarSaida,
+    confirmarDuplicidade
   } = useSaida();
 
   const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -75,11 +76,21 @@ export function Saida() {
           <button
             type="button"
             className="btn-submit"
-            onClick={registrarSaida}
+            onClick={()=>registrarSaida()}
             disabled={carregando || vencido || !quantidade}
           >
             Registrar saída
           </button>
+          {confirmarDuplicidade && (
+            <button
+              type="button"
+              className="btn-submit"
+              onClick={() => registrarSaida(true)}
+              disabled={carregando}
+            >
+              Confirmar mesmo assim
+            </button>
+          )}
         </article>
       )}
     </section>
