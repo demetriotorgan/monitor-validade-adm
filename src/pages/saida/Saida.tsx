@@ -10,10 +10,9 @@ export function Saida() {
     buscarLote, registrarSaida,
     confirmarDuplicidade
   } = useSaida();
-
-  const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-  const venceHoje = lote?.validade === hoje;
-  const vencido = lote ? lote.validade < hoje : false;
+    
+  const venceHoje = lote?.periodo === 'vence-hoje';
+  const vencido = lote?.periodo === 'vencido';
 
   return (
     <section className="saida">
@@ -76,7 +75,7 @@ export function Saida() {
           <button
             type="button"
             className="btn-submit"
-            onClick={()=>registrarSaida()}
+            onClick={() => registrarSaida()}
             disabled={carregando || vencido || !quantidade}
           >
             Registrar saída

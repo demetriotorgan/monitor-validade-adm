@@ -13,6 +13,8 @@ export interface LoteConsultado {
   incerteza: number;
   incertezaRelativa: number;
   zeroEmEstoque: boolean;
+  periodo: 'espera' | 'alerta' | 'vence-hoje' | 'vencido';
+  diasRestantes: number;
 }
 
 export interface RegistrarSaidaInput {
