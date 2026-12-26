@@ -62,7 +62,7 @@ export function Validades() {
                                     {derivadosPorLote[lote._id].zeroEmEstoque ? ' · zero em estoque' : ''}
                                 </p>
                                 <p>
-                                    <Store size={16} /> Esperança {derivadosPorLote[lote._id].esperancaAcumulada} · Perda {derivadosPorLote[lote._id].perdaAcumulada} · Incerteza {derivadosPorLote[lote._id].incerteza}
+                                    <Store size={16} /> Esperança {derivadosPorLote[lote._id].esperancaAcumulada} · Perda {derivadosPorLote[lote._id].perdaAcumulada} · Incerteza {derivadosPorLote[lote._id].incerteza} ({(derivadosPorLote[lote._id].incertezaRelativa * 100).toFixed(0)}%)
                                 </p>
                             </>
                         )}
