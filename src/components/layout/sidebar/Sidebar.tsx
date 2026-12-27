@@ -15,6 +15,7 @@ import {
   ArrowRightLeft,
   Trash2,
   RotateCcw,
+  ClipboardCheck,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -42,6 +43,10 @@ export default function Sidebar() {
         <NavLink to="/validades" end className={classeItem}>
           <CalendarClock size={18} /> Validades
         </NavLink>
+
+        <NavLink to="/contagens" end className={classeItem}>
+          <ClipboardCheck size={18} /> Contagens Sugeridas
+        </NavLink>       
 
         <p className="sidebar-secao">Cadastro-base</p>
 

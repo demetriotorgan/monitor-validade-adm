@@ -11,6 +11,7 @@ import { Validades } from './pages/validades/Validades';
 import { Saida } from './pages/saida/Saida';
 import { Perda } from './pages/perda/Perda';
 import { Correcao } from './pages/correcao/Correcao';
+import { ContagensSugeridas } from './pages/contagem/ContagensSugeridas';
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/saida" element={<Saida />} />
         <Route path="/perda" element={<Perda />} />
         <Route path="/correcao" element={<Correcao />} />
+        <Route path="/contagens" element={<ContagensSugeridas />} />
       </Route>
     </Routes>
   );

@@ -1,0 +1,4 @@
+.contagem-pagina { max-width: 760px; }
+.contagem-lista { display: grid; gap: 12px; }
+.contagem-cartao { border: 1px solid var(--cor-borda); border-radius: 12px; padding: 16px; background: var(--cor-superficie); }
+.contagem-cartao p { display: flex; align-items: center; gap: 6px; }
