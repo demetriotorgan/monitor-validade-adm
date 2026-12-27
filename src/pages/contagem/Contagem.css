@@ -1,4 +1,57 @@
-.contagem-pagina { max-width: 760px; }
-.contagem-lista { display: grid; gap: 12px; }
-.contagem-cartao { border: 1px solid var(--cor-borda); border-radius: 12px; padding: 16px; background: var(--cor-superficie); }
-.contagem-cartao p { display: flex; align-items: center; gap: 6px; }
+.contagem-pagina {
+    max-width: 760px;
+}
+
+.contagem-lista {
+    display: grid;
+    gap: 12px;
+}
+
+.contagem-cartao {
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--cor-superficie);
+}
+
+.contagem-cartao p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.contagem-cartao label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.contagem-cartao input,
+.contagem-cartao select {
+    padding: 8px 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    max-width: 240px;
+}
+
+.contagem-cartao button {
+    margin-top: 12px;
+    margin-right: 8px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cor-primaria);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.contagem-sucesso {
+    background: var(--cor-sucesso);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
