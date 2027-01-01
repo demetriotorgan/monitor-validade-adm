@@ -41,7 +41,7 @@ export function useContagensSugeridas() {
         setErro('');
         setSucesso('');
         try {
-            await api.post('/registrarContagem', {
+            const {data:resposta} = await api.post('/registrarContagem', {
                 storeId: lojaAtual._id,
                 codigoUnico: sugerida.codigoUnico,
                 tipo: tipos[sugerida.batchId] ?? 'recomendada',
@@ -51,7 +51,9 @@ export function useContagensSugeridas() {
                 idempotenciaChave: crypto.randomUUID(),
             });
             setConfirmar('');
-            setSucesso(`Contagem registrada: ${sugerida.produtoNome}`);
+            setSucesso(
+                `Contagem registrada: ${sugerida.produtoNome} · esperança anterior ${resposta.dados.esperancaAnteriorSnapshot} · contado ${resposta.dados.quantidadeContada} · divergência ${resposta.dados.divergencia}`
+            );
             setQuantidades((anterior) => ({ ...anterior, [sugerida.batchId]: '' }));
             carregar();
         } catch (error) {

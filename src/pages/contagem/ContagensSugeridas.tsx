@@ -28,7 +28,7 @@ export function ContagensSugeridas() {
       <h1>Contagens sugeridas</h1>
       <p>Lotes em alerta ou vencendo hoje, ordenados por valor em risco.</p>
       {carregando && <p>Carregando...</p>}
-      {erro && <p className="erro">{erro}</p>}
+      {erro && <p className="contagem-alerta">{erro}</p>}
       {sucesso && <p className="contagem-sucesso">{sucesso}</p>}
       {!carregando && sugeridas.length === 0 && <p>Nenhuma contagem sugerida agora.</p>}
       <div className="contagem-lista">
