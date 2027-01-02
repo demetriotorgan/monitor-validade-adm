@@ -13,6 +13,8 @@ export interface NovaAcaoAlerta {
   precoAntes?: number;
   precoDepois?: number;
   observacao?: string;
+  contagemId?: string;
+  perdaId?: string;
 }
 
 function mensagemDoErro(erro: unknown, padrao: string): string {
@@ -72,6 +74,55 @@ export function useAlertaDetalhe(alertaId: string | undefined) {
     [lojaAtual, alertaId, carregar],
   );
 
+  async function registrarContagem(quantidadeContada: number) {
+    if (!lojaAtual || !detalhe) return false;
+    setEnviando(true);
+    setErro(null);
+    try {
+      const { data: resposta } = await api.post('/registrarContagem', {
+        storeId: lojaAtual._id,
+        codigoUnico: detalhe.codigoUnico,
+        tipo: 'intencional',
+        motivo: 'Contagem a partir do alerta',
+        quantidadeContada,
+        idempotenciaChave: crypto.randomUUID(),
+      });
+      return await registrarAcao({
+        tipo: 'contagem',
+        contagemId: resposta.dados._id,
+      });
+    } catch (error) {
+      setErro(mensagemDoErro(error, 'Não foi possível registrar a contagem.'));
+      return false;
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function registrarPerda(quantidade: number, motivo: string) {
+    if (!lojaAtual || !detalhe) return false;
+    setEnviando(true);
+    setErro(null);
+    try {
+      const { data: resposta } = await api.post('/registrarPerda', {
+        storeId: lojaAtual._id,
+        codigoUnico: detalhe.codigoUnico,
+        quantidade,
+        motivo,
+        idempotenciaChave: crypto.randomUUID(),
+      });
+      return await registrarAcao({
+        tipo: 'perda',
+        perdaId: resposta.dados._id,
+      });
+    } catch (error) {
+      setErro(mensagemDoErro(error, 'Não foi possível registrar a perda.'));
+      return false;
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   const encerrar = useCallback(
     async (desfecho: DesfechoAlerta, observacao?: string): Promise<boolean> => {
       if (!lojaAtual || !alertaId) return false;
@@ -96,5 +147,14 @@ export function useAlertaDetalhe(alertaId: string | undefined) {
     [lojaAtual, alertaId, carregar],
   );
 
-  return { detalhe, carregando, erro, enviando, registrarAcao, encerrar };
+  return {
+    detalhe,
+    carregando,
+    erro,
+    enviando,
+    registrarAcao,
+    encerrar,
+    registrarContagem,
+    registrarPerda
+  };
 }

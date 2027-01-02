@@ -10,10 +10,11 @@ import { HistoricoAcoes } from './components/HistoricoAcoes';
 import { FormularioAcao, TIPOS_ACAO } from './components/FormularioAcao';
 import { FormularioEncerramento } from './components/FormularioEncerramento';
 import { useEffect } from 'react';
+import { FormularioContagem, FormularioPerda } from './components/FormularioContagemPerda';
 
 export function AlertaDetalhe() {
     const { alertaId } = useParams();
-    const { detalhe, carregando, erro, enviando, registrarAcao, encerrar } =
+    const { detalhe, carregando, erro, enviando, registrarAcao, encerrar, registrarContagem, registrarPerda } =
         useAlertaDetalhe(alertaId);
 
     const { usuario } = useAuth();
@@ -43,8 +44,6 @@ export function AlertaDetalhe() {
         (tipo) => tipo.valor !== 'assumiu' || !souResponsavel,
     );
 
-
-
     return (
         <div className="alerta-pagina">
             <Link to="/alertas" className="alerta-voltar">
@@ -69,6 +68,8 @@ export function AlertaDetalhe() {
                         enviando={enviando}
                         onRegistrar={registrarAcao}
                     />
+                    <FormularioContagem enviando={enviando} onRegistrar={registrarContagem} />
+                    <FormularioPerda enviando={enviando} onRegistrar={registrarPerda} />
                     <FormularioEncerramento enviando={enviando} onEncerrar={encerrar} />
                 </>
             )}
