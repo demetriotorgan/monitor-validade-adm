@@ -1,27 +1,11 @@
-import BarraProgresso from './BarraProgresso';
 import './CartaoAlerta.css';
-import {
-    CheckCircle2,
-    Eye,
-    Send,
-    Wrench,
-    type LucideIcon,
-} from 'lucide-react';
-
-
-export type EtapaAlerta = 'emitido' | 'recebido' | 'em-acao' | 'encerrado';
-
-const ETAPAS: { valor: EtapaAlerta; rotulo: string; icone: LucideIcon }[] = [
-    { valor: 'emitido', rotulo: 'Emitido', icone: Send },
-    { valor: 'recebido', rotulo: 'Recebido', icone: Eye },
-    { valor: 'em-acao', rotulo: 'Em ação', icone: Wrench },
-    { valor: 'encerrado', rotulo: 'Encerrado', icone: CheckCircle2 },
-];
+import { ProgressoAlerta } from '../alerta/ProgressoAlerta';
+import type { FaseAlerta } from '../../types/alerta';
 
 interface CartaoAlertaProps {
     produto: string;
     detalhe: string;
-    etapa: EtapaAlerta;
+    etapa: FaseAlerta;
     valorEmRisco?: string;
 }
 
@@ -31,9 +15,6 @@ export default function CartaoAlerta({
     etapa,
     valorEmRisco,
 }: CartaoAlertaProps) {
-    const indiceEtapa = ETAPAS.findIndex((item) => item.valor === etapa);
-    const percentual = ((indiceEtapa + 1) / ETAPAS.length) * 100;
-
     return (
         <article className="cartao-alerta">
             <div className="cartao-alerta-cabecalho">
@@ -46,31 +27,7 @@ export default function CartaoAlerta({
                 )}
             </div>
 
-            <BarraProgresso
-                percentual={percentual}
-                variante="alerta"
-                rotulo={`Ciclo de vida do alerta: ${ETAPAS[indiceEtapa].rotulo}`}
-            />
-
-            <ol className="cartao-alerta-etapas">
-                {ETAPAS.map((item, indice) => {
-                    const Icone = item.icone;
-
-                    return (
-                        <li
-                            key={item.valor}
-                            className={
-                                indice <= indiceEtapa
-                                    ? 'cartao-alerta-etapa cartao-alerta-etapa--alcancada'
-                                    : 'cartao-alerta-etapa'
-                            }
-                        >
-                            <Icone size={14} />
-                            {item.rotulo}
-                        </li>
-                    );
-                })}
-            </ol>
+            <ProgressoAlerta fase={etapa} />
         </article>
     );
 }

@@ -37,16 +37,18 @@ export default function Sidebar() {
         <NavLink to="/" end className={classeItem}>
           <LayoutDashboard size={18} /> Dashboard
         </NavLink>
-        <span className="sidebar-item sidebar-item--desabilitado">
+        
+        <NavLink to="/alertas" end className={classeItem}>
           <BellRing size={18} /> Alertas
-        </span>
+        </NavLink>
+
         <NavLink to="/validades" end className={classeItem}>
           <CalendarClock size={18} /> Validades
         </NavLink>
 
         <NavLink to="/contagens" end className={classeItem}>
           <ClipboardCheck size={18} /> Contagens Sugeridas
-        </NavLink>       
+        </NavLink>
 
         <p className="sidebar-secao">Cadastro-base</p>
 

@@ -12,6 +12,7 @@ import { Saida } from './pages/saida/Saida';
 import { Perda } from './pages/perda/Perda';
 import { Correcao } from './pages/correcao/Correcao';
 import { ContagensSugeridas } from './pages/contagem/ContagensSugeridas';
+import { AlertasAbertos } from './pages/alerta/AlertasAbertos';
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/perda" element={<Perda />} />
         <Route path="/correcao" element={<Correcao />} />
         <Route path="/contagens" element={<ContagensSugeridas />} />
+        <Route path="/alertas" element={<AlertasAbertos />} />
       </Route>
     </Routes>
   );

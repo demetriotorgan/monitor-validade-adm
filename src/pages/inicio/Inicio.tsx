@@ -5,15 +5,24 @@ import {
   CheckCircle2,
   OctagonAlert,
 } from 'lucide-react';
-import CartaoIndicador from '../../components/dashboard/CartaoIndicador'; 
-import { useAuth } from '../../contexts/AuthContext'; 
-import { useLoja } from '../../contexts/LojaContext'; 
-import CartaoAlerta from '../../components/dashboard/CartaoAlerta'; 
-import CartaoAlertaEncerrado from '../../components/dashboard/CartaoAlertaEncerrado'; 
+import CartaoIndicador from '../../components/dashboard/CartaoIndicador';
+import { useAuth } from '../../contexts/AuthContext';
+import { useLoja } from '../../contexts/LojaContext';
+import CartaoAlerta from '../../components/dashboard/CartaoAlerta';
+import CartaoAlertaEncerrado from '../../components/dashboard/CartaoAlertaEncerrado';
+import { useDashboardAlertas } from './hooks/useDashboardAlertas';
+import {
+  detalhePrioritario,
+  formatarDataEncerramento,
+  formatarValor,
+  rotuloDesfecho,
+} from './utils/dashboardAlertas';
 
 export default function Inicio() {
   const { usuario } = useAuth();
   const { lojaAtual } = useLoja();
+
+  const { prioritarios, encerrados, carregando, erro } = useDashboardAlertas();
 
   return (
     <section className="dashboard">
@@ -64,48 +73,31 @@ export default function Inicio() {
       <div className="dashboard-listas">
         <section className="dashboard-lista">
           <h3>Alertas prioritários</h3>
-
-          {/* Exemplos temporários para validar a composição visual.
-        Remover quando a API entregar os alertas reais. */}
-          <CartaoAlerta
-            produto="Queijo Mussarela Fatiado 500g"
-            detalhe="Lote 1290 · vence em 2 dias"
-            etapa="em-acao"
-            valorEmRisco="R$ 1.240,00"
-          />
-          <CartaoAlerta
-            produto="Presunto Cozido Fatiado 400g"
-            detalhe="Lote 087 · vence hoje"
-            etapa="recebido"
-            valorEmRisco="R$ 860,00"
-          />
-          <CartaoAlerta
-            produto="Iogurte Natural 170g"
-            detalhe="Lote 452 · vence em 5 dias"
-            etapa="emitido"
-            valorEmRisco="R$ 320,00"
-          />
+          {carregando && <p>Carregando...</p>}
+          {erro && <p>{erro}</p>}
+          {!carregando && prioritarios.length === 0 && <p>Nenhum alerta aberto agora.</p>}
+          {prioritarios.map((alerta) => (
+            <CartaoAlerta
+              key={alerta._id}
+              produto={alerta.produtoNome}
+              detalhe={detalhePrioritario(alerta)}
+              etapa={alerta.fase}
+              valorEmRisco={formatarValor(alerta.valorRiscoAtual)}
+            />
+          ))}
         </section>
 
         <section className="dashboard-lista">
           <h3>Alertas encerrados</h3>
-
-          {/* Exemplos temporários para validar a composição visual. */}
-          <CartaoAlertaEncerrado
-            produto="Leite Integral 1L"
-            tipoEncerramento="Vendido"
-            dataEncerramento="15/12/2026"
-          />
-          <CartaoAlertaEncerrado
-            produto="Requeijão Cremoso 200g"
-            tipoEncerramento="Retirado da gôndola"
-            dataEncerramento="14/12/2026"
-          />
-          <CartaoAlertaEncerrado
-            produto="Manteiga com Sal 200g"
-            tipoEncerramento="Descartado"
-            dataEncerramento="14/12/2026"
-          />
+          {!carregando && encerrados.length === 0 && <p>Nenhum alerta encerrado ainda.</p>}
+          {encerrados.map((alerta) => (
+            <CartaoAlertaEncerrado
+              key={alerta._id}
+              produto={alerta.produtoNome}
+              tipoEncerramento={rotuloDesfecho(alerta.encerramento?.desfecho)}
+              dataEncerramento={formatarDataEncerramento(alerta.encerramento?.encerradoEm)}
+            />
+          ))}
         </section>
       </div>
     </section>
