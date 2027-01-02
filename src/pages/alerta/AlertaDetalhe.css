@@ -1,0 +1,30 @@
+.alerta-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.alerta-formulario {
+    display: grid;
+    gap: 12px;
+}
+
+.alerta-formulario label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.alerta-formulario input,
+.alerta-formulario select,
+.alerta-formulario textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.alerta-confirmacao {
+    display: grid;
+    gap: 10px;
+}

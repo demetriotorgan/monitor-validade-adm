@@ -38,6 +38,12 @@
   font-size: var(--tamanho-texto-sm);
 }
 
+.inicio-alerta-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
 @media (max-width: 1100px) {
   .dashboard-listas {
     grid-template-columns: 1fr;

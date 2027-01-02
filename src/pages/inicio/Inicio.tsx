@@ -17,6 +17,7 @@ import {
   formatarValor,
   rotuloDesfecho,
 } from './utils/dashboardAlertas';
+import { Link } from 'react-router-dom';
 
 export default function Inicio() {
   const { usuario } = useAuth();
@@ -77,13 +78,15 @@ export default function Inicio() {
           {erro && <p>{erro}</p>}
           {!carregando && prioritarios.length === 0 && <p>Nenhum alerta aberto agora.</p>}
           {prioritarios.map((alerta) => (
-            <CartaoAlerta
+            <Link key={alerta._id} to={`/alertas/${alerta._id}`} className="inicio-alerta-link">
+              <CartaoAlerta
               key={alerta._id}
               produto={alerta.produtoNome}
               detalhe={detalhePrioritario(alerta)}
               etapa={alerta.fase}
               valorEmRisco={formatarValor(alerta.valorRiscoAtual)}
             />
+            </Link>
           ))}
         </section>
 
@@ -91,17 +94,17 @@ export default function Inicio() {
           <h3>Alertas encerrados</h3>
           {!carregando && encerrados.length === 0 && <p>Nenhum alerta encerrado ainda.</p>}
           {encerrados.map((alerta) => (
-            <CartaoAlertaEncerrado
+            <Link key={alerta._id} to={`/alertas/${alerta._id}`} className="inicio-alerta-link">
+              <CartaoAlertaEncerrado
               key={alerta._id}
               produto={alerta.produtoNome}
               tipoEncerramento={rotuloDesfecho(alerta.encerramento?.desfecho)}
               dataEncerramento={formatarDataEncerramento(alerta.encerramento?.encerradoEm)}
             />
+            </Link>
           ))}
         </section>
       </div>
     </section>
-
-
   );
 }
